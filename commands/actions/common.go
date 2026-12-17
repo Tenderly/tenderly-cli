@@ -47,6 +47,10 @@ var actionsCmd = &cobra.Command{
 }
 
 func chooseProject(rest *rest.Rest, accountID string, createNewOption bool, onlySlugs []string) string {
+	if slug, ok := configuredProjectSlug(actionsProjectName, onlySlugs); ok {
+		return slug
+	}
+
 	projectsResponse, err := rest.Project.GetProjects(accountID)
 	if err != nil {
 		userError.LogErrorf("failed fetching projects: %s",
@@ -114,6 +118,31 @@ func chooseProject(rest *rest.Rest, accountID string, createNewOption bool, only
 		projectSlug = fmt.Sprintf("%s/%s", project.OwnerInfo.Username, projectSlug)
 	}
 	return projectSlug
+}
+
+// configuredProjectSlug picks the project from the tenderly.yaml action keys without listing
+// the account's projects, which project-scoped access tokens are not allowed to do.
+func configuredProjectSlug(flag string, slugs []string) (string, bool) {
+	if flag == "" {
+		if len(slugs) == 1 {
+			return slugs[0], true
+		}
+		return "", false
+	}
+
+	var matches []string
+	for _, slug := range slugs {
+		if strings.EqualFold(slug, flag) {
+			return slug, true
+		}
+		if _, projectPart, found := strings.Cut(slug, "/"); found && strings.EqualFold(projectPart, flag) {
+			matches = append(matches, slug)
+		}
+	}
+	if len(matches) == 1 {
+		return matches[0], true
+	}
+	return "", false
 }
 
 type actionsTenderlyYaml struct {
