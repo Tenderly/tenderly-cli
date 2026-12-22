@@ -22,6 +22,7 @@ brews:
     tap:
       owner: Tenderly
       name: homebrew-tenderly
+      token: "{{ .Env.HOMEBREW_TAP_TOKEN }}"
     commit_author:
       name: Tenderly bot
       email: hi@tenderly.co
