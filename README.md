@@ -14,6 +14,7 @@ For smart contract verification in Tenderly, follow the [Foundry verification gu
     * [Login](#login)
     * [Init](#init)
     * [Push](#push)
+    * [Deploy Web3 Actions](#deploy-web3-actions)
     * [Check for updates](#check-for-updates)
     * [Version](#version)
     * [Who am I?](#who-am-i)
@@ -223,6 +224,31 @@ tenderly contracts verify
 | --- | --- | --- |
 | --networks | / | A comma separated list of network ids to verify |
 | --help | / | Help for verify command |
+
+### Deploy Web3 Actions
+
+The `actions deploy` command builds the Web3 Actions configured in `tenderly.yaml`, publishes them and requests their
+deploy.
+
+```
+tenderly actions deploy
+```
+
+The deploy goes on after the command ends. Use `--wait` to wait for the result, for example in CI. The command then
+exits with code 1 if any action is not deployed, and prints the reason:
+
+```
+tenderly actions deploy --wait
+```
+
+#### Command Flags
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| --project | / | The project in which the actions will be deployed |
+| --wait | false | Wait until the deploy of every action ends |
+| --wait-timeout | 1h15m | The longest time to wait with `--wait`. A deploy that has not ended by then counts as failed |
+| --help | / | Help for deploy command |
 
 ### Check for updates
 
