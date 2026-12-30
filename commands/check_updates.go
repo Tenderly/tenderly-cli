@@ -41,6 +41,10 @@ type releaseCliMessagePart struct {
 
 var versionAlreadyChecked bool
 
+// updateCheckClient gives up when GitHub stops answering. http.Get never does,
+// and this check runs before the command the user asked for.
+var updateCheckClient = &http.Client{Timeout: 10 * time.Second}
+
 func init() {
 	RootCmd.AddCommand(checkUpdatesCmd)
 }
@@ -67,7 +71,7 @@ func CheckVersion(force bool, encounteredError bool) {
 
 	versionAlreadyChecked = true
 
-	response, err := http.Get("https://api.github.com/repos/tenderly/tenderly-cli/releases")
+	response, err := updateCheckClient.Get("https://api.github.com/repos/tenderly/tenderly-cli/releases")
 	if response != nil {
 		defer response.Body.Close()
 	}
@@ -239,7 +243,7 @@ func getCliMessage(release releaseResult) (string, error) {
 		return "", errors.New("couldn't find cli-message.json in asset list")
 	}
 
-	response, err := http.Get(assetUrl)
+	response, err := updateCheckClient.Get(assetUrl)
 
 	if err != nil {
 		return "", errors.Wrap(err, "get cli-message.json")
