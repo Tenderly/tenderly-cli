@@ -54,8 +54,8 @@ var initCmd = &cobra.Command{
 		if len(eligibleActions) == 0 {
 			logrus.Error(
 				commands.Colorizer.Red(
-					"Error initializing extensions: no actions found in tenderly.yaml that can be used to create a extension.\n" +
-						"Please make sure that you have at least one action in tenderly.yaml which has a non authenticated webhook trigger.\n",
+					"Error initializing extensions: no actions found in tenderly.yaml that can be used to create an extension.\n" +
+						"Please make sure that you have at least one action in tenderly.yaml which has a non-authenticated webhook trigger.\n",
 				),
 			)
 			os.Exit(1)
@@ -68,7 +68,7 @@ var initCmd = &cobra.Command{
 			logrus.Error(
 				commands.Colorizer.Red(
 					"Error initializing extensions: all eligible actions are already used by extensions in tenderly.yaml\n" +
-						"Please make sure that you have at least one action in tenderly.yaml which has a non authenticated webhook trigger and isn't used by any extension.\n",
+						"Please make sure that you have at least one action in tenderly.yaml which has a non-authenticated webhook trigger and isn't used by any extension.\n",
 				),
 			)
 			os.Exit(1)

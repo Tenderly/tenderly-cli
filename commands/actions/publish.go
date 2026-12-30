@@ -421,7 +421,7 @@ func mustGetSource(sourcesDir string, locator string) string {
 	return content
 }
 
-// Validates sources and returns if source logic exist (LogicFound) and if dependencies logic exist (DependenciesFound)
+// Validates sources and returns if source logic exists (LogicFound) and if dependencies logic exists (DependenciesFound)
 func mustValidate(
 	r *rest.Rest,
 	actions *actionsModel.ProjectActions,

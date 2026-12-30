@@ -13,7 +13,7 @@ import (
 
 func CheckLogin() {
 	if !config.IsLoggedIn() {
-		logrus.Error("In order to use the Tenderly CLI, you need to login first.\n\n",
+		logrus.Error("In order to use the Tenderly CLI, you need to log in first.\n\n",
 			"Please use the ", Colorizer.Bold(Colorizer.Green("tenderly login")), " command to get started.")
 		os.Exit(1)
 	}

@@ -101,7 +101,7 @@ func verifyContracts(rest *rest.Rest) error {
 			)
 		}
 		return userError.NewUserError(
-			fmt.Errorf("no contracts with a netowork found in build dir: %s", providerConfig.AbsoluteBuildDirectoryPath()),
+			fmt.Errorf("no contracts with a network found in build dir: %s", providerConfig.AbsoluteBuildDirectoryPath()),
 			Colorizer.Sprintf("No migrated contracts detected in build directory: %s. This can happen when no contracts have been migrated yet.",
 				Colorizer.Bold(Colorizer.Red(providerConfig.AbsoluteBuildDirectoryPath())),
 			),
@@ -133,7 +133,7 @@ func verifyContracts(rest *rest.Rest) error {
 	if err != nil {
 		return userError.NewUserError(
 			fmt.Errorf("failed uploading contracts: %s", err),
-			"Couldn't verify contracts to the Tenderly servers",
+			"Couldn't verify contracts on the Tenderly servers",
 		)
 	}
 

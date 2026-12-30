@@ -113,9 +113,9 @@ tenderly init
 ### Example how to initialize tenderly project
 
 For Tenderly CLI to work you need to have a `deployments` directory inside your project. You can generate that one
-using [hardhat-tenderly](https://github.com/Tenderly/hardhat-tenderly#readme.)
+using [hardhat-tenderly](https://github.com/Tenderly/hardhat-tenderly#readme).
 
-1. To install hardhat-tenderly run.
+1. To install hardhat-tenderly run:
 
 ```bash
 npm install --save-dev @tenderly/hardhat-tenderly
@@ -147,7 +147,7 @@ await hre.tenderly.persistArtifacts({
 })
 ```
 
-`persistArtifacts` accept variadic parameters:
+`persistArtifacts` accepts variadic parameters:
 
 ```js
 const contracts = [
@@ -194,7 +194,7 @@ tenderly contracts push
 
 It is possible to push to multiple projects by editing the `tenderly.yaml` file and providing a map of projects and
 their networks. To do this remove the already provided `project_slug` property and replace it with the `projects`
-property like the example below;
+property like the example below:
 
 ```yaml
 projects: # running tenderly push will push the smart contracts to all of the provided projects
@@ -206,7 +206,7 @@ projects: # running tenderly push will push the smart contracts to all of the pr
   # if the networks property is not provided or is empty the project will be pushed to all of the migrated networks
   company-account/my-other-project:
   # if you want to push to a shared project provide the full project identifier
-  # the identifier can be found in your Tenderly dashboard under the projects name
+  # the identifier can be found in your Tenderly dashboard under the project's name
 ```
 
 ### Verify
@@ -260,7 +260,7 @@ In addition to command specific flags, the following flags can be passed to any 
 | Flag | Default | Description |
 | --- | --- | --- |
 | --debug | false | Turn on debug level logging |
-| --output | text | Which output mode to use: text or json. If not provided. text output will be used. |
+| --output | text | Which output mode to use: text or json. If not provided, text output will be used. |
 | --global-config | config | Global configuration file name (without the extension) |
 | --project-config | tenderly | Project configuration file name (without the extension) |
 | --project-dir | "./" | The directory in which your Truffle project resides |
