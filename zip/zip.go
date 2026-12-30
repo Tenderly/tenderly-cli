@@ -12,7 +12,7 @@ import (
 )
 
 // Zip returns paths added to zip & zip bytes or error. Inside path is path used inside zip, e.g. if out/test.txt
-// exists and out/ dir is zipped with insidePath src/, zip will contains src/test.txt.
+// exists and out/ dir is zipped with insidePath src/, zip will contain src/test.txt.
 func Zip(dirPath string, insidePath string) ([]string, []byte, error) {
 	buf := new(bytes.Buffer)
 	writer := zip.NewWriter(buf)

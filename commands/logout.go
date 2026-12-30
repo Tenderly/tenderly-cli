@@ -13,10 +13,10 @@ func init() {
 
 var logoutCmd = &cobra.Command{
 	Use:   "logout",
-	Short: "Use this command to logout of the currently logged in Tenderly account",
+	Short: "Use this command to log out of the currently logged in Tenderly account",
 	Run: func(cmd *cobra.Command, args []string) {
 		if !config.IsLoggedIn() {
-			logrus.Info(Colorizer.Sprintf("It seems that you are not logged in, in order to logout you need to " +
+			logrus.Info(Colorizer.Sprintf("It seems that you are not logged in, in order to log out you need to " +
 				"be logged in first."))
 			return
 		}
@@ -36,7 +36,7 @@ var logoutCmd = &cobra.Command{
 		config.SetGlobalConfig(config.AccountID, "")
 		WriteGlobalConfig()
 		logrus.Info("Successfully logged out.\n\n",
-			"If you want to login again, use the ", Colorizer.Bold(Colorizer.Green("tenderly login")), " command.")
+			"If you want to log in again, use the ", Colorizer.Bold(Colorizer.Green("tenderly login")), " command.")
 	},
 }
 
@@ -45,6 +45,6 @@ func emailLogout(rest *rest.Rest) {
 	if err != nil {
 		logrus.WithFields(logrus.Fields{
 			"error": err,
-		}).Debug("Couldn't logout user")
+		}).Debug("Couldn't log out user")
 	}
 }

@@ -74,7 +74,7 @@ func Request(method, path string, body []byte) io.Reader {
 
 			body, err := json.Marshal(request)
 			if err != nil {
-				logrus.Debug("failed to marshall generate access token request", logrus.Fields{
+				logrus.Debug("failed to marshal generate access token request", logrus.Fields{
 					"url_path":   urlPath,
 					"account_id": config.GetAccountId(),
 				})
@@ -102,7 +102,7 @@ func Request(method, path string, body []byte) io.Reader {
 						}
 						logrus.Info("Maximum number of active sessions exceeded. " +
 							"You are allowed to have no more than 3 simultaneously active sessions. \n" +
-							"Please use login again with tenderly login command in order to generate new session.")
+							"Please log in again with the tenderly login command in order to generate a new session.")
 
 						os.Exit(1)
 					}

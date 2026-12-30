@@ -46,7 +46,7 @@ func (rest *AuthCalls) Login(request payloads.LoginRequest) (*payloads.TokenResp
 }
 
 func (rest *AuthCalls) Logout(accountId string, tokenId string) error {
-	return extractLogutResp(
+	return extractLogoutResp(
 		client.Request(
 			"DELETE",
 			fmt.Sprintf("api/v1/account/%s/token/%s", accountId, tokenId),
@@ -62,12 +62,12 @@ func extractToken(reader io.Reader) (*payloads.TokenResponse, error) {
 	return &token, err
 }
 
-func extractLogutResp(reader io.Reader) error {
+func extractLogoutResp(reader io.Reader) error {
 	if reader == nil {
 		return nil
 	}
 
-	var logut payloads.LogoutResponse
-	err := json.NewDecoder(reader).Decode(&logut)
+	var logout payloads.LogoutResponse
+	err := json.NewDecoder(reader).Decode(&logout)
 	return err
 }

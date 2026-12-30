@@ -325,7 +325,7 @@ func verifyContractsLegacy(rest *rest.Rest) error {
 	if err != nil {
 		return userError.NewUserError(
 			fmt.Errorf("failed uploading contracts: %s", err),
-			"Couldn't verify contracts to the Tenderly servers",
+			"Couldn't verify contracts on the Tenderly servers",
 		)
 	}
 

@@ -114,7 +114,7 @@ type AnyValue struct {
 }
 
 func (a *AnyValue) UnmarshalJSON(bytes []byte) error {
-	// Ordering of these parsing is important! MapValue can be parsed as IntValue without errors!
+	// The order of this parsing is important! MapValue can be parsed as IntValue without errors!
 
 	var maybeStr string
 	errStr := json.Unmarshal(bytes, &maybeStr)

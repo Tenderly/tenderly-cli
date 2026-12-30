@@ -96,7 +96,7 @@ func LoadTsConfig(directory string) (*TsConfig, error) {
 }
 
 func SaveTsConfig(directory string, config *TsConfig) error {
-	// Remap all values from struct beck to generic map[string]interface{}
+	// Remap all values from struct back to generic map[string]interface{}
 	newConfig := make(map[string]interface{})
 	for key, value := range config.Detailed {
 		newConfig[key] = value

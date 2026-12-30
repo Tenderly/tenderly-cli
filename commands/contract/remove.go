@@ -25,7 +25,7 @@ var (
 func init() {
 	removeCmd.PersistentFlags().StringVar(&removeContractTag, "tag", "", "Remove all contracts with matched tag from configured project")
 	removeCmd.PersistentFlags().StringVar(&removeContractID, "id", "", "Remove contract with \"id\"(\"eth:{network_id}:{contract_id}\").")
-	removeCmd.PersistentFlags().StringVar(&removeProjectSlug, "project-slug", "", "The slug of a project you wish to remove contracts")
+	removeCmd.PersistentFlags().StringVar(&removeProjectSlug, "project-slug", "", "The slug of a project from which you wish to remove contracts")
 
 	ContractsCmd.AddCommand(removeCmd)
 }
@@ -140,7 +140,7 @@ func removeContracts(rest *rest.Rest) error {
 		userError.LogErrorf(fmt.Sprintf("Remove for %s failed with error: ", projectSlug)+"%s", pushError)
 	}
 	if len(pushErrors) > 0 {
-		return userError.NewUserError(errors.New("some project contracts remove failed"), "Some of the project contracts remove were not successful. Please see the list above")
+		return userError.NewUserError(errors.New("some project contracts remove failed"), "Some of the project contracts were not removed successfully. Please see the list above")
 	}
 
 	return nil

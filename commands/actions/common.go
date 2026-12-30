@@ -23,7 +23,7 @@ import (
 var actionsProjectName string
 
 func init() {
-	actionsCmd.PersistentFlags().StringVar(&actionsProjectName, "project", "", "The project slug in which the actions will published & deployed")
+	actionsCmd.PersistentFlags().StringVar(&actionsProjectName, "project", "", "The project slug in which the actions will be published & deployed")
 
 	commands.RootCmd.AddCommand(actionsCmd)
 }

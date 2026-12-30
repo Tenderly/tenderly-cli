@@ -52,7 +52,7 @@ var loginCmd = &cobra.Command{
 			}
 
 			logrus.Info(Colorizer.Sprintf("It seems that you are already logged in with the account %s. "+
-				"If this is not you or you want to login with a different account rerun this command with the %s flag.",
+				"If this is not you or you want to log in with a different account rerun this command with the %s flag.",
 				Colorizer.Bold(Colorizer.Green(alreadyLoggedIn)),
 				Colorizer.Bold(Colorizer.Green("--force")),
 			))

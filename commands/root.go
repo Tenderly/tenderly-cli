@@ -42,7 +42,7 @@ func init() {
 func Execute() {
 	defer func() {
 		if r := recover(); r != nil {
-			logrus.Debug(fmt.Sprintf("encountered unexcepted error: %s", r))
+			logrus.Debug(fmt.Sprintf("encountered unexpected error: %s", r))
 			logrus.Error("\nEncountered an unexpected error. This can happen if you are running an older version of the Tenderly CLI.")
 
 			CheckVersion(true, true)
@@ -67,7 +67,7 @@ var Colorizer aurora.Aurora
 var RootCmd = &cobra.Command{
 	Use:   "tenderly",
 	Short: "Tenderly CLI is a suite of development tools for smart contracts.",
-	Long: "Tenderly CLI is a suite of development tools for smart contracts which allows your to monitor and debug them on any network.\n\n" +
+	Long: "Tenderly CLI is a suite of development tools for smart contracts which allows you to monitor and debug them on any network.\n\n" +
 		"To report a bug or give feedback send us an email at support@tenderly.co\n",
 }
 
