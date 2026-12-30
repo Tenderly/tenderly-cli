@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"strings"
 
 	"github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
@@ -96,18 +95,18 @@ func runValidation() *validateOutput {
 	allActions := tenderlyYaml.Actions
 	projectsToValidate := allActions
 	if actionsProjectName != "" {
-		projectsToValidate = make(map[string]actionsModel.ProjectActions)
-		for slug, pa := range allActions {
-			if strings.EqualFold(slug, actionsProjectName) {
-				projectsToValidate[slug] = pa
-			}
+		slugs := make([]string, 0, len(allActions))
+		for slug := range allActions {
+			slugs = append(slugs, slug)
 		}
-		if len(projectsToValidate) == 0 {
+		slug, ok := configuredProjectSlug(actionsProjectName, slugs)
+		if !ok {
 			return &validateOutput{
 				Valid:        false,
 				SchemaErrors: []string{fmt.Sprintf("project %s not found in tenderly.yaml", actionsProjectName)},
 			}
 		}
+		projectsToValidate = map[string]actionsModel.ProjectActions{slug: allActions[slug]}
 	}
 
 	for slug, pa := range projectsToValidate {
