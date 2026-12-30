@@ -38,6 +38,8 @@ type ActionRoutes interface {
 	GetActionsForExtensions(accountSlugOrID string, projectSlugOrID string) (*payloads.GetActionsForExtensionsResponse, error)
 	Validate(request generatedActions.ValidateRequest, projectSlug string) (*generatedActions.ValidateResponse, error)
 	Publish(request generatedActions.PublishRequest, projectSlug string) (*generatedActions.PublishResponse, error)
+	GetVersionDeploy(projectSlug, actionID, versionID string) (*payloads.ActionVersionDeploy, error)
+	GetActionDeploy(projectSlug, actionID string) (*payloads.ActionDeploy, error)
 }
 
 type ExtensionRoutes interface {

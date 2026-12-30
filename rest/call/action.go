@@ -154,3 +154,41 @@ func (rest *ActionCalls) GetActionsForExtensions(accountSlugOrID string, project
 
 	return &ret, err
 }
+
+// GetVersionDeploy returns the state of the deploy of an action version.
+func (rest *ActionCalls) GetVersionDeploy(projectSlug, actionID, versionID string) (*payloads.ActionVersionDeploy, error) {
+	ret := payloads.ActionVersionDeploy{}
+	err := getActionResource(projectSlug, actionID+"/version/"+versionID, &ret)
+	if err != nil {
+		return nil, err
+	}
+
+	return &ret, nil
+}
+
+// GetActionDeploy returns the deployed version of an action.
+func (rest *ActionCalls) GetActionDeploy(projectSlug, actionID string) (*payloads.ActionDeploy, error) {
+	ret := payloads.ActionDeploy{}
+	err := getActionResource(projectSlug, actionID, &ret)
+	if err != nil {
+		return nil, err
+	}
+
+	return &ret, nil
+}
+
+func getActionResource(projectSlug, resource string, ret interface{}) error {
+	accountID, project, found := strings.Cut(projectSlug, "/")
+	if !found {
+		accountID, project = config.GetGlobalString(config.AccountID), projectSlug
+	}
+
+	data, err := client.Get(
+		"api/v1/account/" + accountID + "/project/" + project + "/actions/action/" + resource,
+	)
+	if err != nil {
+		return err
+	}
+
+	return json.Unmarshal(data, ret)
+}

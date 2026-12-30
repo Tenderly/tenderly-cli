@@ -42,9 +42,21 @@ var (
 	sources           map[string]string
 	logicExist        bool
 	dependenciesExist bool
+
+	deployWait        bool
+	deployWaitTimeout time.Duration
 )
 
 func init() {
+	deployCmd.Flags().BoolVar(
+		&deployWait, "wait", false,
+		"Wait until the deploy of every action ends. Exits with an error if any deploy fails.",
+	)
+	deployCmd.Flags().DurationVar(
+		&deployWaitTimeout, waitTimeoutFlag, defaultDeployWaitTimeout,
+		"The longest time to wait with --wait. A deploy that has not ended by then counts as failed.",
+	)
+
 	actionsCmd.AddCommand(buildCmd)
 	actionsCmd.AddCommand(publishCmd)
 	actionsCmd.AddCommand(deployCmd)
@@ -67,8 +79,10 @@ var publishCmd = &cobra.Command{
 var deployCmd = &cobra.Command{
 	Use:   "deploy",
 	Short: "Deploy actions for project",
-	Long:  "If you are ready to deploy actions. Deployed actions will be scheduled if they have configured trigger.",
-	Run:   deployFunc,
+	Long: "If you are ready to deploy actions. Deployed actions will be scheduled if they have configured trigger.\n\n" +
+		"The command ends when the deploy is requested, and the deploy goes on after that. " +
+		"Use --wait to wait for the result, for example in CI.",
+	Run: deployFunc,
 }
 
 func buildFunc(cmd *cobra.Command, args []string) {
@@ -242,8 +256,12 @@ func publishFunc(cmd *cobra.Command, args []string) {
 }
 
 func deployFunc(cmd *cobra.Command, args []string) {
+	mustValidateWaitFlags(deployWait, cmd.Flags().Changed(waitTimeoutFlag), deployWaitTimeout)
 	buildFunc(cmd, args)
-	publish(r, actions, sources, projectSlug, outDir, true)
+	response := publish(r, actions, sources, projectSlug, outDir, true)
+	if deployWait {
+		mustWaitForDeploys(r.Actions, projectSlug, response.Actions, deployWaitTimeout)
+	}
 }
 
 func publish(
@@ -253,7 +271,7 @@ func publish(
 	projectSlug string,
 	outDir string,
 	deploy bool,
-) {
+) *conjureactions.PublishResponse {
 	if !deploy {
 		logrus.Info("\nPublishing actions:")
 	} else {
@@ -313,7 +331,7 @@ func publish(
 	if !deploy {
 		logrus.Info("\nPublished actions:")
 	} else {
-		logrus.Info("\nPublished and deployed actions:")
+		logrus.Info("\nPublished actions, deploy requested:")
 	}
 	for key, version := range response.Actions {
 		logrus.Info(
@@ -326,6 +344,8 @@ func publish(
 			),
 		)
 	}
+
+	return response
 }
 
 func mustBuildProject(sourcesDir string, tsconfig *typescript.TsConfig) {
