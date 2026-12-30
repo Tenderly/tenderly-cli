@@ -90,7 +90,9 @@ func GetProjectConfiguration() (ProjectConfigurationMap, error) {
 
 		networks, ok := singleConfigMap["networks"].([]interface{})
 		if !ok {
-			logrus.Debugf("failed extracting networks for project: %s", projectSlug)
+			// no networks means the project is pushed to all of the migrated networks
+			projectConfigurationMap[projectSlug] = &ProjectConfiguration{}
+			logrus.Debugf("No networks provided for project: %s", projectSlug)
 			continue
 		}
 

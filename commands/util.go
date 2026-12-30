@@ -190,7 +190,9 @@ func InitProvider() {
 		if _, err := os.Stat(buidlerPath); err == nil {
 			promptProviders = append(promptProviders, providers.BuidlerDeploymentProvider)
 		}
-		if _, err := os.Stat(buidlerPath); err == nil {
+		if _, err := os.Stat(hardhatPath); err == nil {
+			promptProviders = append(promptProviders, providers.HardhatDeploymentProvider)
+		} else if _, err := os.Stat(hardhatPathTs); err == nil {
 			promptProviders = append(promptProviders, providers.HardhatDeploymentProvider)
 		}
 	}
